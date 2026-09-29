@@ -21,6 +21,10 @@ class _HostileIdempotencyKey(str):
         """Expose missing repository admission before cache lookup."""
         raise AssertionError("caller-defined idempotency hashing executed")
 
+    def __eq__(self, other: object) -> bool:
+        """Preserve string equality for consistency with __hash__."""
+        return super().__eq__(other)
+
 
 class PostingIdempotencyKeyRuntimeDomainRedTests(unittest.TestCase):
     """Require repository-owned string identity before posting or replay."""
